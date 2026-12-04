@@ -32,6 +32,7 @@ public class Room {
 
     @Column(name = "water_unit_price", nullable = false, precision = 15, scale = 0)
     private BigDecimal waterUnitPrice;
+    
 
     protected Room() {
     }
