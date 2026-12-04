@@ -5,9 +5,11 @@ spring:
   application:
     name: room-service
   datasource:
-    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/room_db
-    username: room_app
-    password: ${ROOM_DB_PASSWORD:room-dev-password}
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/postgres?currentSchema=room
+    username: postgres
+    password: ${POSTGRES_PASSWORD:123!}
+  flyway:
+    default-schema: room
   jpa:
     open-in-view: false
     hibernate:
