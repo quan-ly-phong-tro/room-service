@@ -3,7 +3,6 @@ package vn.troviet.roomservice.service;
 import java.util.List;
 import java.util.UUID;
 
-import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import vn.troviet.roomservice.dto.request.CreateRoomRequest;
@@ -24,16 +23,16 @@ public class RoomService {
         this.mapper = mapper;
     }
 
-    public List<RoomResponse> findAll() {
-        return repository.findAll(Sort.by("code", "id")).stream().map(mapper::toResponse).toList();
+    public List<RoomResponse> findAll(UUID ownerAccountId) {
+        return repository.findByOwnerAccountIdOrderByCodeAscIdAsc(ownerAccountId).stream().map(mapper::toResponse).toList();
     }
 
-    public RoomResponse findById(UUID id) {
-        return repository.findById(id).map(mapper::toResponse).orElseThrow(RoomNotFoundException::new);
+    public RoomResponse findById(UUID id, UUID ownerAccountId) {
+        return repository.findByIdAndOwnerAccountId(id, ownerAccountId).map(mapper::toResponse).orElseThrow(RoomNotFoundException::new);
     }
 
     @Transactional
-    public RoomResponse create(CreateRoomRequest request) {
-        return mapper.toResponse(repository.save(mapper.toEntity(request)));
+    public RoomResponse create(CreateRoomRequest request, UUID ownerAccountId) {
+        return mapper.toResponse(repository.save(mapper.toEntity(request, ownerAccountId)));
     }
 }

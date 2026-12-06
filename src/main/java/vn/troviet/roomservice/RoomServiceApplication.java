@@ -1,7 +1,6 @@
 package vn.troviet.roomservice;
 
 import io.swagger.v3.oas.annotations.OpenAPIDefinition;
-import io.swagger.v3.oas.annotations.enums.SecuritySchemeIn;
 import io.swagger.v3.oas.annotations.enums.SecuritySchemeType;
 import io.swagger.v3.oas.annotations.info.Info;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
@@ -14,9 +13,9 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @OpenAPIDefinition(
         info = @Info(title = "room-service", version = "v1"),
         servers = @Server(url = "/"),
-        security = @SecurityRequirement(name = "roleHeader")
+        security = @SecurityRequirement(name = "bearerAuth")
 )
-@SecurityScheme(name = "roleHeader", type = SecuritySchemeType.APIKEY, in = SecuritySchemeIn.HEADER, paramName = "X-Role")
+@SecurityScheme(name = "bearerAuth", type = SecuritySchemeType.HTTP, scheme = "bearer", bearerFormat = "JWT")
 public class RoomServiceApplication {
 
     public static void main(String[] args) {

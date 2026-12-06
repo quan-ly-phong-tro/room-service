@@ -18,6 +18,9 @@ public class Room {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
+    @Column(name = "owner_account_id", nullable = false, updatable = false)
+    private UUID ownerAccountId;
+
     @Column(nullable = false, length = 32)
     private String code;
 
@@ -37,8 +40,9 @@ public class Room {
     protected Room() {
     }
 
-    public Room(String code, String name, BigDecimal monthlyRent,
+    public Room(UUID ownerAccountId, String code, String name, BigDecimal monthlyRent,
                 BigDecimal electricityUnitPrice, BigDecimal waterUnitPrice) {
+        this.ownerAccountId = ownerAccountId;
         this.code = code;
         this.name = name;
         this.monthlyRent = monthlyRent;
